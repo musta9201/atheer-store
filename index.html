@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATHEER | اشتراكات رقمية في الجزائر — Netflix، Spotify، ChatGPT Plus وأكثر</title>
+<meta name="description" content="متجر ATHEER للاشتراكات الرقمية في الجزائر: Netflix، Shahid VIP، Spotify Premium، Canva Pro، ChatGPT Plus وبطاقات هدايا. الدفع بـ Flexy ولا BaridiMob والتسليم بالإيميل وكلمة المرور.">
+<meta property="og:title" content="ATHEER | اشتراكات رقمية في الجزائر">
+<meta property="og:description" content="اشتراكات أصلية بأسعار واضحة بالدينار، الدفع Flexy / BaridiMob، والتسليم بعد التحقق من الوصل.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_DZ">
+<meta name="theme-color" content="#0b1226">
+<style>
+:root{--navy:#0b1226;--navy2:#111c3a;--card:#16224a;--gold:#e8b84b;--gold2:#f5d078;
+--text:#f2f4fb;--muted:#a9b4d4;--line:#26356b;--ok:#3ecf8e;--bad:#ff7a7a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--navy);
+color:var(--text);line-height:1.6}
+a{color:var(--gold2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;background:rgba(11,18,38,.94);border-bottom:1px solid var(--line);z-index:10}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:10px}
+.logo{font-size:26px;font-weight:800;letter-spacing:2px;color:var(--gold)}
+.logo small{display:block;font-size:11px;letter-spacing:0;color:var(--muted);font-weight:400}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-block;border:1px solid var(--line);background:var(--navy2);color:var(--text);
+padding:9px 16px;border-radius:10px;cursor:pointer;font-size:15px;text-decoration:none;font-family:inherit}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1405;border:none;font-weight:700}
+.btn:disabled{opacity:.5;cursor:wait}
+.hero{text-align:center;padding:52px 16px 30px;
+background:radial-gradient(600px 300px at 50% -60px,rgba(232,184,75,.22),transparent)}
+.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);max-width:620px;margin:14px auto 22px;font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:26px 0}
+.step{background:var(--navy2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.step b{color:var(--gold);display:block;margin-bottom:6px;font-size:17px}
+.step p{color:var(--muted);font-size:14px}
+h2.sec{font-size:26px;margin:34px 0 6px}
+.sub{color:var(--muted);margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:1px solid var(--line);background:var(--navy2);color:var(--text);padding:8px 16px;
+border-radius:999px;cursor:pointer;font-size:15px;font-family:inherit}
+.tab.on{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;
+display:flex;flex-direction:column;gap:8px}
+.card .em{font-size:34px}
+.card h3{font-size:18px}
+.card p{color:var(--muted);font-size:13px;flex:1}
+.price{color:var(--gold);font-weight:800;font-size:19px}
+.price small{color:var(--muted);font-weight:400;font-size:13px}
+.view{display:none}.view.on{display:block}
+.panel{background:var(--navy2);border:1px solid var(--line);border-radius:16px;padding:22px;margin:24px 0}
+label{display:block;margin:14px 0 6px;font-weight:600}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);
+background:var(--navy);color:var(--text);font-size:16px;font-family:inherit}
+.plans,.pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:6px}
+.opt{border:1px solid var(--line);background:var(--navy);border-radius:12px;padding:14px;cursor:pointer;text-align:center}
+.opt.on{border-color:var(--gold);background:rgba(232,184,75,.12)}
+.opt b{color:var(--gold);display:block;font-size:18px}
+.paybox{background:var(--navy);border:1px dashed var(--gold);border-radius:12px;padding:16px;margin-top:14px}
+.paybox .num{font-size:22px;font-weight:800;letter-spacing:1px;direction:ltr;text-align:center;margin:8px 0;word-break:break-all}
+.copy{font-size:13px;padding:5px 12px}
+.err{color:var(--bad);margin-top:12px;min-height:24px}
+.warn{color:var(--gold2);font-size:14px;margin-top:8px}
+#receiptPreview{max-width:220px;border-radius:12px;margin-top:10px;display:none}
+.bigcode{font-size:40px;font-weight:900;letter-spacing:6px;color:var(--gold);text-align:center;
+direction:ltr;margin:14px 0}
+.badge{display:inline-block;padding:4px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.badge.pending{background:rgba(232,184,75,.18);color:var(--gold2)}
+.badge.delivered{background:rgba(62,207,142,.18);color:var(--ok)}
+.badge.rejected{background:rgba(255,122,122,.16);color:var(--bad)}
+.cred{background:var(--navy);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+.cred .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0}
+.cred code{direction:ltr;font-size:16px;word-break:break-all}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;padding:6px 0}
+.msg{max-width:82%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;word-break:break-word}
+.msg.customer{background:var(--gold);color:#1a1405;align-self:flex-start}
+.msg.admin{background:var(--card);border:1px solid var(--line);align-self:flex-end}
+.chatrow{display:flex;gap:8px;margin-top:12px}
+.chatrow input{flex:1}
+details{background:var(--navy2);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);margin-top:8px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 40px;color:var(--muted);font-size:14px}
+footer .links{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.card{padding:14px}.hero{padding-top:36px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="logo">ATHEER<small>اشتراكات رقمية — الجزائر</small></div>
+  <nav>
+    <button class="btn" onclick="showView('store')">🛍️ المتجر</button>
+    <button class="btn gold" onclick="showView('track')">🧾 تتبع طلبي</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<!-- ============ المتجر ============ -->
+<section id="view-store" class="view on">
+  <div class="hero">
+    <h1>عالمك الرقمي… <span>في مكان واحد</span></h1>
+    <p>اشتراكات أصلية بأسعار واضحة بالدينار الجزائري. اختر الاشتراك، ادفع بـ Flexy ولا BaridiMob،
+    ابعث صورة الوصل، ونبعثولك الحساب بالإيميل وكلمة المرور بعد التحقق.</p>
+    <button class="btn gold" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">شوف الاشتراكات</button>
+    <a class="btn" href="https://t.me/wash_netfarrej_bot" target="_blank" rel="noopener">🎮 مسابقة ATHEER</a>
+  </div>
+
+  <div class="steps">
+    <div class="step"><b>1️⃣ اختر وادفع</b><p>اختر الاشتراك والمدة، وادفع المبلغ بـ Flexy ولا BaridiMob على الرقم اللي يبانلك.</p></div>
+    <div class="step"><b>2️⃣ ابعث الوصل</b><p>ارفع صورة حقيقية لوصل الدفع مع اسمك ورقم هاتفك، واحتفظ برقم الطلب وكود التتبع.</p></div>
+    <div class="step"><b>3️⃣ استلم حسابك</b><p>بعد التحقق من الوصل، الإيميل وكلمة المرور يبانولك في صفحة «تتبع طلبي».</p></div>
+  </div>
+
+  <h2 class="sec" id="catalog">الاشتراكات</h2>
+  <p class="sub">الأسعار بالدينار الجزائري، بلا رسوم مخفية.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+
+  <h2 class="sec">أسئلة شائعة</h2>
+  <details><summary>كيفاش نخلص؟</summary>
+    <p>الدفع بـ Flexy ولا BaridiMob. كي تختار الاشتراك يبانلك الرقم والمبلغ بالضبط، تخلص وترفع صورة الوصل في نفس الصفحة.</p></details>
+  <details><summary>وقتاش يوصلني الحساب؟</summary>
+    <p>بعد ما نتحققو من الوصل، عادة في نفس النهار. تابع حالة طلبك في صفحة «تتبع طلبي» برقم الطلب وكود التتبع، والإيميل وكلمة المرور يبانو تماك كي يتسلّم.</p></details>
+  <details><summary>واش إذا الوصل ما تقبلش؟</summary>
+    <p>نعلموك في صفحة التتبع ونطلبو صورة حقيقية للوصل ولا فيديو قصير يبين عملية الدفع من التطبيق. تقدر تكلمنا ثاني في محادثة صفحة التتبع.</p></details>
+  <details><summary>كاين ضمان؟</summary>
+    <p>إذا صرا مشكل في الحساب خلال مدة الاشتراك، كلمنا في محادثة صفحة «تتبع طلبي» ولا في بوت تيليغرام ونصلحوه ولا نعوضوك حسب الحالة.</p></details>
+  <details><summary>عندي تيليغرام، وين نطلب؟</summary>
+    <p>تقدر تطلب من بوت المتجر <a href="https://t.me/atheer_dz_bot" target="_blank" rel="noopener">@atheer_dz_bot</a> ولا من تطبيق المسابقة، بنفس الأسعار.</p></details>
+</section>
+
+<!-- ============ إتمام الطلب ============ -->
+<section id="view-checkout" class="view">
+  <div class="panel">
+    <button class="btn" onclick="showView('store')">← رجوع للمتجر</button>
+    <h2 class="sec" id="coTitle"></h2>
+    <p class="sub" id="coDesc"></p>
+
+    <label>المدة / الخطة</label>
+    <div class="plans" id="coPlans"></div>
+
+    <div id="coCountryWrap" style="display:none">
+      <label for="coCountry">بلد حسابك (بطاقات الهدايا تخدم غير على حساب من نفس البلد)</label>
+      <select id="coCountry">
+        <option value="">— اختر البلد —</option>
+        <option value="us">أمريكا (US)</option>
+        <option value="other">بلد آخر</option>
+        <option value="dz">الجزائر</option>
+      </select>
+      <p class="warn" id="coCountryWarn" style="display:none">⚠️ ما كانش بطاقات هدايا للحسابات الجزائرية، والكود الأمريكي ما يخدمش على حساب جزائري. كلمنا قبل ما تخلص.</p>
+    </div>
+
+    <label for="coName">الاسم الكامل</label>
+    <input id="coName" autocomplete="name" placeholder="مثال: أمين بن يوسف">
+    <label for="coPhone">رقم الهاتف</label>
+    <input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05 / 06 / 07 …" dir="ltr" style="text-align:right">
+    <label for="coNote">ملاحظة (اختياري)</label>
+    <input id="coNote" placeholder="مثال: آيدي اللاعب، يوزرنيم تيليغرام…">
+
+    <label>طريقة الدفع</label>
+    <div class="pays">
+      <div class="opt" id="payFlexy" onclick="choosePay('flexy')">📱 Flexy</div>
+      <div class="opt" id="payBaridi" onclick="choosePay('baridimob')">🏦 BaridiMob</div>
+    </div>
+    <div class="paybox" id="payBox" style="display:none">
+      <p id="payLabel"></p>
+      <div class="num" id="payNumber"></div>
+      <p style="text-align:center"><button class="btn copy" onclick="copyText(document.getElementById('payNumber').textContent,this)">نسخ الرقم</button></p>
+      <p class="warn" id="payAmount"></p>
+    </div>
+
+    <label for="coReceipt">صورة وصل الدفع (حقيقية، من تطبيق الدفع)</label>
+    <input id="coReceipt" type="file" accept="image/*">
+    <img id="receiptPreview" alt="معاينة الوصل">
+
+    <p class="err" id="coErr"></p>
+    <button class="btn gold" id="coSubmit" style="width:100%;padding:14px;font-size:17px" onclick="submitOrder()">تأكيد الطلب</button>
+  </div>
+</section>
+
+<!-- ============ نجاح الطلب ============ -->
+<section id="view-done" class="view">
+  <div class="panel" style="text-align:center">
+    <h2 class="sec">✅ وصلنا طلبك!</h2>
+    <p id="doneInfo"></p>
+    <p style="margin-top:16px">رقم الطلب: <b id="doneId" style="font-size:22px"></b></p>
+    <p>كود التتبع:</p>
+    <div class="bigcode" id="doneCode"></div>
+    <button class="btn" onclick="copyText(document.getElementById('doneCode').textContent,this)">نسخ الكود</button>
+    <p class="warn">⚠️ احتفظ برقم الطلب وكود التتبع (صوّر الشاشة): بيهم تتبع طلبك وتستلم الإيميل وكلمة المرور. بلا الكود ما نقدروش نوصلوك لطلبك.</p>
+    <p style="margin-top:18px"><button class="btn gold" onclick="openTrack()">🧾 تتبع طلبي</button></p>
+  </div>
+</section>
+
+<!-- ============ تتبع الطلب ============ -->
+<section id="view-track" class="view">
+  <div class="panel">
+    <h2 class="sec">🧾 تتبع طلبي</h2>
+    <p class="sub">دخل رقم الطلب وكود التتبع اللي خذيتهم كي طلبت.</p>
+    <label for="trId">رقم الطلب</label>
+    <input id="trId" type="number" inputmode="numeric" placeholder="مثال: 12">
+    <label for="trCode">كود التتبع</label>
+    <input id="trCode" placeholder="8 أحرف" dir="ltr" style="text-align:right;text-transform:uppercase">
+    <p class="err" id="trErr"></p>
+    <button class="btn gold" style="width:100%;padding:13px" onclick="loadTrack()">شوف حالة الطلب</button>
+
+    <div id="trResult" style="display:none;margin-top:22px">
+      <p><span class="badge" id="trBadge"></span></p>
+      <p id="trInfo" style="margin-top:10px"></p>
+      <p class="warn" id="trReject" style="display:none"></p>
+      <div class="cred" id="trCred" style="display:none">
+        <b>🎉 حسابك وصل:</b>
+        <div class="row"><span>الإيميل:</span><code id="trEmail"></code>
+          <button class="btn copy" onclick="copyText(document.getElementById('trEmail').textContent,this)">نسخ</button></div>
+        <div class="row"><span>كلمة المرور:</span><code id="trPass"></code>
+          <button class="btn copy" onclick="copyText(document.getElementById('trPass').textContent,this)">نسخ</button></div>
+      </div>
+      <h3 style="margin:22px 0 6px">💬 تواصل معنا على هذا الطلب</h3>
+      <div class="chat" id="trChat"></div>
+      <div class="chatrow">
+        <input id="trMsg" placeholder="اكتب رسالتك…" maxlength="1000"
+               onkeydown="if(event.key==='Enter')sendTrackMsg()">
+        <button class="btn gold" onclick="sendTrackMsg()">ابعث</button>
+      </div>
+      <p class="err" id="trMsgErr"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="logo" style="font-size:20px">ATHEER</div>
+  <div class="links">
+    <a href="https://t.me/atheer_dz_bot" target="_blank" rel="noopener">🛍️ بوت المتجر في تيليغرام</a>
+    <a href="https://t.me/wash_netfarrej_bot" target="_blank" rel="noopener">🎮 مسابقة ATHEER — خمّن الفيلم والمسلسل</a>
+    <a href="https://musta9201.github.io/atheer-game/" target="_blank" rel="noopener">📱 تطبيق المسابقة والمتجر</a>
+  </div>
+  <p>الدفع Flexy / BaridiMob — التسليم بالإيميل وكلمة المرور بعد التحقق من الوصل. الأسعار بالدينار الجزائري وقابلة للتغيير.</p>
+</div></footer>
+
+<script>
+// كتالوج مولّد من worker/src/catalog.js — إذا تبدلت الأسعار في الخادم، عاود توليد هذي النسخة.
+// (السعر النهائي يتحسب دايما في الخادم؛ هذي النسخة للعرض برك.)
+var CATALOG = {"CATEGORIES":[["movies","🎬 أفلام ومسلسلات"],["music","🎵 موسيقى"],["ai","🤖 ذكاء اصطناعي وتصميم"],["games","🎮 ألعاب"],["other","✨ خدمات أخرى"]],"PRODUCTS":[{"category":"movies","description":"أفلام ومسلسلات بجودة عالية. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"🟥","id":"netflix","name":"Netflix","plans":[{"label":"شهر","price_dzd":800},{"label":"3 شهور","price_dzd":1800}]},{"category":"movies","description":"أفلام ومسلسلات Amazon الأصلية. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"🟦","id":"prime-video","name":"Prime Video","plans":[{"label":"12 شهر","price_dzd":2500}]},{"category":"movies","description":"مسلسلات وأفلام Apple الأصلية. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"⬛","id":"apple-tv","name":"Apple TV+","plans":[{"label":"شهر","price_dzd":1200},{"label":"3 شهور","price_dzd":2000}]},{"category":"movies","description":"Disney وMarvel وStar Wars. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"🟦","id":"disney-plus","name":"Disney+","plans":[{"label":"شهر","price_dzd":800},{"label":"شهرين","price_dzd":1100},{"label":"3 شهور","price_dzd":1500},{"label":"6 شهور","price_dzd":2000}]},{"category":"movies","description":"يوتيوب بلا إعلانات مع التشغيل في الخلفية والتحميل. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"🟥","id":"youtube-premium","name":"YouTube Premium","plans":[{"label":"شهر","price_dzd":1400},{"label":"3 شهور","price_dzd":3500}]},{"category":"movies","description":"مسلسلات وأفلام عربية أصلية من شاهد. بروفايل خاص بك.","emoji":"🟪","id":"shahid-vip","name":"Shahid VIP","plans":[{"label":"شهر","price_dzd":1000},{"label":"3 شهور","price_dzd":2200}]},{"category":"music","description":"موسيقى بلا إعلانات وبجودة عالية. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"🟩","id":"spotify","name":"Spotify Premium","plans":[{"label":"شهر","price_dzd":500},{"label":"شهرين","price_dzd":800},{"label":"3 شهور","price_dzd":1100},{"label":"6 شهور","price_dzd":1500},{"label":"12 شهر","price_dzd":2500}]},{"category":"music","description":"موسيقى بلا إعلانات وبجودة عالية. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"🟥","id":"apple-music","name":"Apple Music","plans":[{"label":"شهر","price_dzd":1200},{"label":"3 شهور","price_dzd":3000}]},{"category":"movies","description":"باقة Apple الكاملة في حساب واحد: Apple Music + Apple TV+ + iCloud+ بسعة 2TB + Arcade + Fitness+. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"🍏","id":"apple-one-premier","name":"Apple One Premier","plans":[{"label":"شهر","price_dzd":3500},{"label":"3 شهور","price_dzd":7500}]},{"category":"other","description":"تخزين iCloud+ لصورك وملفاتك على الآيفون. التفعيل بالكود على حساب Apple تاعك. قبل الطلب، قولنا بلد حسابك: أمريكا، فرنسا ولا تركيا.","emoji":"🟦","id":"icloud-plus","name":"iCloud+","plans":[{"label":"200GB شهر","price_dzd":1400},{"label":"2TB شهر","price_dzd":3500}]},{"category":"ai","description":"أحدث نماذج ChatGPT وأدواته المتقدمة. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"⬛","id":"chatgpt-plus","name":"ChatGPT Plus (خاص)","plans":[{"label":"شهر","price_dzd":4500}]},{"id":"chatgpt-plus-shared","category":"ai","name":"ChatGPT Plus (مشترك)","emoji":"⬛","description":"حساب مشترك مع ناس آخرين، حدود الاستعمال متقاسمة والمحادثات تقدر تبان. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","plans":[{"label":"شهر","price_dzd":3000}]},{"category":"ai","description":"حساب مشترك Claude Pro لمدة شهر. حدود الاستعمال مشتركة مع مستخدمين آخرين.","emoji":"🟧","id":"claude-pro","name":"Claude Pro","plans":[{"label":"شهر","price_dzd":3000}]},{"category":"ai","description":"Gemini المتقدم مع مزايا Google One. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"🟦","id":"gemini-advanced","name":"Gemini Advanced (Google AI Pro)","plans":[{"label":"شهر","price_dzd":1500},{"label":"3 شهور","price_dzd":3500}]},{"category":"ai","description":"أدوات التصميم الاحترافية كاملة. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"🟪","id":"canva-pro","name":"Canva Pro","plans":[{"label":"شهر","price_dzd":900},{"label":"12 شهر","price_dzd":2800}]},{"category":"movies","description":"أفلام ومسلسلات عالمية وعربية. بروفايل خاص بك.","emoji":"🟨","id":"osn-plus","name":"OSN+ Premium","plans":[{"label":"شهر","price_dzd":1000},{"label":"3 شهور","price_dzd":2400}]},{"category":"movies","description":"أنمي بلا إعلانات وبجودة عالية. بروفايل خاص بك.","emoji":"🟧","id":"crunchyroll","name":"Crunchyroll Mega Fan","plans":[{"label":"شهر","price_dzd":1400},{"label":"3 شهور","price_dzd":3500}]},{"category":"music","description":"موسيقى عربية وعالمية بلا إعلانات مع التحميل. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"🎤","id":"anghami-plus","name":"Anghami Plus","plans":[{"label":"شهر","price_dzd":1800},{"label":"3 شهور","price_dzd":3500}]},{"category":"music","description":"موسيقى بلا إعلانات وبجودة عالية. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"🎧","id":"deezer-premium","name":"Deezer Premium","plans":[{"label":"شهر","price_dzd":1000}]},{"category":"games","description":"مكتبة ألعاب Xbox وPC مع ألعاب جديدة من أول يوم. كود تفعيل.","emoji":"🟩","id":"xbox-game-pass","name":"Xbox Game Pass Ultimate","plans":[{"label":"شهر","price_dzd":4500}]},{"category":"games","description":"لعب أونلاين وألعاب شهرية. حدد منطقة حسابك عند الطلب.","emoji":"🟦","id":"ps-plus","name":"PlayStation Plus Essential","plans":[{"label":"شهر","price_dzd":4000}]},{"category":"other","description":"مزايا تيليغرام بريميوم. التفعيل على حسابك باليوزرنيم فقط.","emoji":"🟦","id":"telegram-premium","name":"Telegram Premium","plans":[{"label":"3 شهور","price_dzd":3200},{"label":"12 شهر","price_dzd":6000}]},{"category":"ai","description":"أدوات مونتاج احترافية وقوالب بريميوم. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"⬛","id":"capcut-pro","name":"CapCut Pro","plans":[{"label":"شهر","price_dzd":800}]},{"category":"other","description":"VPN سريع وآمن لجهاز واحد. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"🟦","id":"nordvpn","name":"NordVPN","plans":[{"label":"شهر","price_dzd":1000},{"label":"12 شهر","price_dzd":6000}]},{"category":"games","description":"شحن UC بالآيدي فقط، بلا كلمة مرور. ابعث الآيدي تاعك بعد الدفع.","emoji":"🟨","id":"pubg-uc","name":"PUBG Mobile UC","plans":[{"label":"60 UC","price_dzd":400},{"label":"325 UC","price_dzd":1800},{"label":"660 UC","price_dzd":3400},{"label":"1800 UC","price_dzd":8000}]},{"category":"games","description":"شحن جواهر بالآيدي فقط، بلا كلمة مرور. ابعث الآيدي تاعك بعد الدفع.","emoji":"🔫","id":"free-fire-diamonds","name":"Free Fire Diamonds","plans":[{"label":"100 جوهرة","price_dzd":400},{"label":"310 جوهرة","price_dzd":1200},{"label":"520 جوهرة","price_dzd":1800},{"label":"1060 جوهرة","price_dzd":3400}]},{"category":"other","description":"كود شحن رصيد Apple للتطبيقات والاشتراكات. قولنا بلد حسابك قبل الطلب، الكود يخدم غير على حساب من نفس البلد.","emoji":"⬛","id":"apple-gift-card","name":"Apple Gift Card","plans":[{"label":"10 دولار","price_dzd":3200},{"label":"25 دولار","price_dzd":7800},{"label":"50 دولار","price_dzd":15200},{"label":"100 دولار","price_dzd":30000}]},{"category":"movies","description":"قنوات beIN Sports والماتشات المباشرة على TOD. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"🟪","id":"tod-bein","name":"TOD by beIN","plans":[{"label":"شهر","price_dzd":4000}]},{"category":"games","description":"نقاط FC Points لUltimate Team. كود تفعيل، قولنا المنصة تاعك: PlayStation، Xbox ولا PC.","emoji":"🟩","id":"fc-points","name":"FC Points","plans":[{"label":"1050 نقطة","price_dzd":3200},{"label":"2800 نقطة","price_dzd":7500}]},{"category":"games","description":"بطاقة شحن رصيد PlayStation Store. قولنا بلد حسابك قبل الطلب، الكود يخدم غير على حساب من نفس البلد.","emoji":"🟦","id":"psn-card","name":"بطاقة PlayStation","plans":[{"label":"10 دولار","price_dzd":3400},{"label":"25 دولار","price_dzd":8000},{"label":"50 دولار","price_dzd":15800},{"label":"100 دولار","price_dzd":31200}]},{"category":"movies","description":"مسلسلات وأفلام StarzPlay. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"⬛","id":"starzplay","name":"StarzPlay","plans":[{"label":"شهر","price_dzd":1500},{"label":"12 شهر","price_dzd":9000}]},{"category":"games","description":"عملات eFootball. الشحن بالآيدي تاعك برك، بلا كلمة مرور.","emoji":"🟦","id":"efootball-coins","name":"eFootball Coins","plans":[{"label":"1040 عملة","price_dzd":3200}]},{"category":"games","description":"بطاقة Roblox تعطيك 1000 Robux. كود تفعيل على حسابك.","emoji":"⬛","id":"robux","name":"Robux","plans":[{"label":"1000 Robux","price_dzd":3500}]},{"category":"games","description":"بطاقة شحن رصيد Steam. قولنا بلد حسابك قبل الطلب.","emoji":"⬛","id":"steam-card","name":"بطاقة Steam","plans":[{"label":"10 دولار","price_dzd":3400},{"label":"25 دولار","price_dzd":8000},{"label":"50 دولار","price_dzd":15500},{"label":"100 دولار","price_dzd":30000}]},{"category":"games","description":"بطاقة شحن رصيد Google Play. قولنا بلد حسابك قبل الطلب.","emoji":"🟩","id":"google-play-card","name":"بطاقة Google Play","plans":[{"label":"10 دولار","price_dzd":3400},{"label":"25 دولار","price_dzd":8000},{"label":"50 دولار","price_dzd":15500},{"label":"100 دولار","price_dzd":30000}]},{"category":"ai","description":"بحث ذكي Perplexity Pro. حساب مشترك، حدود الاستعمال متقاسمة. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"🟦","id":"perplexity-pro","name":"Perplexity Pro","plans":[{"label":"شهر","price_dzd":1500}]},{"category":"ai","description":"توليد صور Midjourney. حساب مشترك، حدود الاستعمال متقاسمة. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"⬛","id":"midjourney","name":"Midjourney","plans":[{"label":"شهر","price_dzd":3000}]},{"category":"ai","description":"توليد أغاني Suno Pro. حساب مشترك، حدود الاستعمال متقاسمة. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"🟧","id":"suno-pro","name":"Suno Pro","plans":[{"label":"شهر","price_dzd":2000}]},{"category":"other","description":"تعلم اللغات Duolingo Super بلا إعلانات. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"🟩","id":"duolingo-super","name":"Duolingo Super","plans":[{"label":"شهر","price_dzd":1000}]},{"category":"other","description":"Discord Nitro كامل. حساب جاهز نبعثولك بالإيميل وكلمة المرور.","emoji":"🟪","id":"discord-nitro","name":"Discord Nitro","plans":[{"label":"شهر","price_dzd":4000}]}]};
+var PAYMENT_CONFIG = {
+  flexyNumber: "0656312380",
+  baridimobRip: "00799999001899853652",
+  displayName: "ATHEER"
+};
+var API_BASE = "https://atheer-game-api.bouguerramustapha213.workers.dev";
+var GIFT_CARDS = {"apple-gift-card":1,"psn-card":1,"steam-card":1,"google-play-card":1};
+var co = null, track = null;
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(n){return Number(n).toLocaleString("fr-DZ")}
+function showView(name){
+  ["store","checkout","done","track"].forEach(function(v){
+    $("view-"+v).classList.toggle("on", v===name)});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function copyText(t,btn){
+  function done(){ if(btn){var o=btn.textContent;btn.textContent="✅ تنسخ";
+    setTimeout(function(){btn.textContent=o},1500)} }
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(t.trim()).then(done).catch(function(){fallback()});
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=t.trim();
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy")}catch(e){} ta.remove(); done();}
+}
+
+// ---------- الكتالوج ----------
+var activeCat = "all";
+function renderTabs(){
+  var cats = [["all","✨ الكل"]].concat(CATALOG.CATEGORIES);
+  $("tabs").innerHTML = cats.map(function(c){
+    return '<button class="tab'+(c[0]===activeCat?" on":"")+'" onclick="setCat(\''+c[0]+'\')">'+esc(c[1])+"</button>";
+  }).join("");
+}
+function setCat(c){ activeCat=c; renderTabs(); renderGrid(); }
+function renderGrid(){
+  var list = CATALOG.PRODUCTS.filter(function(p){return activeCat==="all"||p.category===activeCat});
+  $("grid").innerHTML = list.map(function(p){
+    var min = Math.min.apply(null,p.plans.map(function(x){return x.price_dzd}));
+    var plan0 = p.plans.filter(function(x){return x.price_dzd===min})[0];
+    return '<article class="card"><div class="em">'+esc(p.emoji)+"</div><h3>"+esc(p.name)+
+      "</h3><p>"+esc(p.description)+'</p><div class="price">'+fmt(min)+' دج <small>/ '+esc(plan0.label)+
+      '</small></div><button class="btn gold" onclick="openCheckout(\''+p.id+'\')">اطلب</button></article>';
+  }).join("");
+}
+
+// ---------- إتمام الطلب ----------
+function openCheckout(id){
+  var p = CATALOG.PRODUCTS.filter(function(x){return x.id===id})[0];
+  if(!p) return;
+  co = {product:p, plan:0, pay:""};
+  $("coTitle").textContent = p.emoji+" "+p.name;
+  $("coDesc").textContent = p.description;
+  $("coCountryWrap").style.display = GIFT_CARDS[p.id] ? "block" : "none";
+  $("coCountry").value=""; $("coCountryWarn").style.display="none";
+  $("coReceipt").value=""; $("receiptPreview").style.display="none";
+  $("coErr").textContent=""; $("payBox").style.display="none";
+  $("payFlexy").classList.remove("on"); $("payBaridi").classList.remove("on");
+  renderPlans(); showView("checkout");
+}
+function renderPlans(){
+  $("coPlans").innerHTML = co.product.plans.map(function(pl,i){
+    return '<div class="opt'+(i===co.plan?" on":"")+'" onclick="choosePlan('+i+')">'+
+      esc(pl.label)+"<b>"+fmt(pl.price_dzd)+" دج</b></div>";
+  }).join("");
+  updatePayBox();
+}
+function choosePlan(i){ co.plan=i; renderPlans(); }
+function choosePay(m){
+  co.pay=m;
+  $("payFlexy").classList.toggle("on",m==="flexy");
+  $("payBaridi").classList.toggle("on",m==="baridimob");
+  updatePayBox();
+}
+function updatePayBox(){
+  if(!co||!co.pay) return;
+  var amount = co.product.plans[co.plan].price_dzd;
+  $("payBox").style.display="block";
+  if(co.pay==="flexy"){
+    $("payLabel").textContent = "ادفع بـ Flexy على الرقم (يبان الاسم: "+PAYMENT_CONFIG.displayName+"):";
+    $("payNumber").textContent = PAYMENT_CONFIG.flexyNumber;
+  }else{
+    $("payLabel").textContent = "ادفع بـ BaridiMob على الـ RIP (يبان الاسم: "+PAYMENT_CONFIG.displayName+"):";
+    $("payNumber").textContent = PAYMENT_CONFIG.baridimobRip;
+  }
+  $("payAmount").textContent = "المبلغ بالضبط: "+fmt(amount)+" دج — من بعد صوّر الوصل وارفعو تحت.";
+}
+$("coCountry").addEventListener("change",function(){
+  $("coCountryWarn").style.display = this.value==="dz" ? "block" : "none";
+});
+$("coReceipt").addEventListener("change",function(){
+  var f=this.files[0], img=$("receiptPreview");
+  if(f){ img.src=URL.createObjectURL(f); img.style.display="block"; }
+  else img.style.display="none";
+});
+var ERR_AR = {
+  bad_name:"دخل اسمك الكامل.", bad_phone:"رقم الهاتف ما يبانش جزائري صحيح (05/06/07 + 8 أرقام).",
+  bad_product:"المنتج ما كانش.", bad_plan:"اختر الخطة.", bad_payment:"اختر طريقة الدفع.",
+  bad_country:"اختر بلد حسابك.", dz_gift_card:"بطاقات الهدايا ما تخدمش على الحسابات الجزائرية، كلمنا قبل ما تخلص.",
+  receipt_required:"ارفع صورة وصل الدفع.", receipt_too_big:"الصورة كبيرة بزاف (الحد 5MB).",
+  receipt_not_image:"الملف لازم يكون صورة."
+};
+function submitOrder(){
+  var err=$("coErr"); err.textContent="";
+  var name=$("coName").value.trim(), phone=$("coPhone").value.trim();
+  var file=$("coReceipt").files[0];
+  if(name.length<2) return err.textContent=ERR_AR.bad_name;
+  if(!phone) return err.textContent=ERR_AR.bad_phone;
+  if(!co.pay) return err.textContent=ERR_AR.bad_payment;
+  if(GIFT_CARDS[co.product.id]){
+    var c=$("coCountry").value;
+    if(!c) return err.textContent=ERR_AR.bad_country;
+    if(c==="dz") return err.textContent=ERR_AR.dz_gift_card;
+  }
+  if(!file) return err.textContent=ERR_AR.receipt_required;
+  if(file.size>5*1024*1024) return err.textContent=ERR_AR.receipt_too_big;
+  var fd=new FormData();
+  fd.append("name",name); fd.append("phone",phone);
+  fd.append("product_id",co.product.id); fd.append("plan_index",String(co.plan));
+  fd.append("payment_method",co.pay); fd.append("note",$("coNote").value.trim());
+  if(GIFT_CARDS[co.product.id]) fd.append("account_country",$("coCountry").value);
+  fd.append("receipt",file,file.name||"receipt.jpg");
+  var btn=$("coSubmit"); btn.disabled=true; btn.textContent="رانا نبعثو الطلب…";
+  fetch(API_BASE+"/api/web/orders",{method:"POST",body:fd})
+    .then(function(r){return r.json().then(function(d){return{status:r.status,d:d}})})
+    .then(function(x){
+      btn.disabled=false; btn.textContent="تأكيد الطلب";
+      if(!x.d.ok){ err.textContent = x.d.message||ERR_AR[x.d.error]||"صرا مشكل، عاود المحاولة."; return; }
+      track={id:x.d.order_id,code:x.d.tracking_code};
+      $("doneInfo").textContent = x.d.productName+" — "+x.d.planLabel+" — "+fmt(x.d.amountDzd)+
+        " دج. نتحققو من الوصل ونعلموك هنا في صفحة التتبع.";
+      $("doneId").textContent = "#"+x.d.order_id;
+      $("doneCode").textContent = x.d.tracking_code;
+      showView("done");
+    })
+    .catch(function(){ btn.disabled=false; btn.textContent="تأكيد الطلب";
+      err.textContent="ما وصلناش للخادم، تأكد من الإنترنت وعاود."; });
+}
+
+// ---------- تتبع الطلب ----------
+function openTrack(){
+  if(track){ $("trId").value=track.id; $("trCode").value=track.code; }
+  showView("track"); loadTrack();
+}
+function loadTrack(){
+  var id=Number($("trId").value), code=$("trCode").value.trim();
+  var err=$("trErr"); err.textContent="";
+  if(!id||!code){ err.textContent="دخل رقم الطلب وكود التتبع."; return; }
+  track={id:id,code:code};
+  fetch(API_BASE+"/api/web/order?id="+id+"&code="+encodeURIComponent(code))
+    .then(function(r){return r.json().then(function(d){return{status:r.status,d:d}})})
+    .then(function(x){
+      if(!x.d.ok){ $("trResult").style.display="none";
+        err.textContent="ما لقينا حتى طلب بهذا الرقم والكود، تأكد منهم وعاود."; return; }
+      var o=x.d.order;
+      $("trResult").style.display="block";
+      var badge=$("trBadge");
+      badge.className="badge "+o.status;
+      badge.textContent = o.status==="delivered" ? "✅ تم التسليم"
+        : o.status==="rejected" ? "❌ مرفوض" : "⏳ قيد التحقق من الوصل";
+      $("trInfo").textContent = "طلب #"+o.id+" — "+o.productName+" ("+o.planLabel+") — "+
+        fmt(o.amountDzd)+" دج ("+(o.paymentMethod==="flexy"?"Flexy":"BaridiMob")+") — "+
+        new Date(o.createdAt*1000).toLocaleString("fr-DZ");
+      var rej=$("trReject");
+      if(o.status==="rejected"&&o.rejectNote){ rej.style.display="block"; rej.textContent=o.rejectNote; }
+      else rej.style.display="none";
+      var cred=$("trCred");
+      if(o.status==="delivered"){ cred.style.display="block";
+        $("trEmail").textContent=o.email||""; $("trPass").textContent=o.password||""; }
+      else cred.style.display="none";
+      loadChat();
+    })
+    .catch(function(){ err.textContent="ما وصلناش للخادم، تأكد من الإنترنت وعاود."; });
+}
+function loadChat(){
+  if(!track) return;
+  fetch(API_BASE+"/api/web/messages?id="+track.id+"&code="+encodeURIComponent(track.code))
+    .then(function(r){return r.json()})
+    .then(function(d){
+      if(!d.ok) return;
+      $("trChat").innerHTML = d.messages.length ? d.messages.map(function(m){
+        return '<div class="msg '+m.direction+'">'+esc(m.text)+"</div>";
+      }).join("") : '<p class="sub">ما كان حتى رسالة. اكتبنا إذا عندك سؤال على طلبك.</p>';
+      var c=$("trChat"); c.scrollTop=c.scrollHeight;
+    }).catch(function(){});
+}
+function sendTrackMsg(){
+  var input=$("trMsg"), text=input.value.trim(), err=$("trMsgErr");
+  err.textContent="";
+  if(!text||!track) return;
+  fetch(API_BASE+"/api/web/messages",{method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({order_id:track.id,code:track.code,text:text})})
+    .then(function(r){return r.json().then(function(d){return{status:r.status,d:d}})})
+    .then(function(x){
+      if(!x.d.ok){ err.textContent=x.d.message||"ما تبعثتش الرسالة، عاود."; return; }
+      input.value=""; loadChat();
+    })
+    .catch(function(){ err.textContent="ما وصلناش للخادم، عاود المحاولة."; });
+}
+
+renderTabs(); renderGrid();
+</script>
+</body>
+</html>
